@@ -454,7 +454,7 @@ dialog .btn{margin-top:8px}
         return;
       }
       var opened = false;
-      var ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+      var ws = new WebSocket("wss://spark5.ravsvrm009.workers.dev/ws");
       st.ws = ws;
       ws.onopen = function () {
         opened = true; resolve();
