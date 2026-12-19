@@ -59,13 +59,19 @@ export default {
       if (request.headers.get("Upgrade") !== "websocket") {
         return new Response("Expected a WebSocket", { status: 426 });
       }
-      // Only allow connections from this site itself.
-      const origin = request.headers.get("Origin");
-      if (origin) {
-        let originHost = "";
-        try { originHost = new URL(origin).host; } catch (e) { /* ignore */ }
-        if (originHost !== url.host) return new Response("Forbidden", { status: 403 });
-      }
+      // Allow the Pages website and the Worker itself.
+const origin = request.headers.get("Origin");
+if (origin) {
+  let originHost = "";
+  try { originHost = new URL(origin).host; } catch (e) {}
+  const allowedOrigins = new Set([
+    "spark5.pages.dev",
+    url.host
+  ]);
+  if (!allowedOrigins.has(originHost)) {
+    return new Response("Forbidden", { status: 403 });
+  }
+}
       const stub = env.LOBBY.get(env.LOBBY.idFromName("global"));
       return stub.fetch(request);
     }
